@@ -75,8 +75,40 @@ div[data-testid="stMetric"] {
 
 st.sidebar.markdown("# 💧 AQUA INSIGHT")
 st.sidebar.caption("Environmental Analytics Platform")
-st.sidebar.divider()
 
+st.sidebar.markdown("""
+<div style="
+    background: linear-gradient(135deg,#172F40,#1C4541);
+    padding:18px;
+    border-radius:14px;
+    border:1px solid #32675B;
+    margin-top:20px;
+    margin-bottom:20px;
+">
+    <div style="
+        color:#55D6A5;
+        font-size:11px;
+        letter-spacing:2px;
+        font-weight:bold;
+    ">
+        PROJECT DEVELOPER
+    </div>
+
+    <h3 style="color:white; margin-top:12px;">
+        Laiba Kamran
+    </h3>
+
+    <p style="color:#B8CDD0; margin-bottom:5px;">
+        BS Robotics & Artificial Intelligence
+    </p>
+
+    <p style="color:#B8CDD0; margin-bottom:0;">
+        SAP ID: ******30
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
+st.sidebar.divider()
 st.sidebar.markdown("### Dashboard Filters")
 
 years = sorted(global_df["Year"].unique().tolist())
