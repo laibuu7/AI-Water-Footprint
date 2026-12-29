@@ -10,7 +10,7 @@ st.set_page_config(
 )
 
 # Load datasets
-global_df = pd.read_csv("Global_Water_Data.csv")
+global_df = pd.read_csv("global_water_data.csv")
 company_df = pd.read_csv("Company_WUE_Data.csv")
 country_df = pd.read_csv("Country_Sample_Data.csv")
 
