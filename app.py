@@ -3,415 +3,346 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# --------------------------------
-# PAGE CONFIGURATION
-# --------------------------------
-
 st.set_page_config(
-    page_title="AI Water Footprint",
+    page_title="Aqua Insight | AI Water Footprint",
     page_icon="💧",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
 
-# --------------------------------
-# PREMIUM CUSTOM DESIGN
-# --------------------------------
-
-st.markdown("""
-<style>
-
-.stApp {
-    background: #0B1220;
-    color: #E8F0F5;
-}
-
-[data-testid="stSidebar"] {
-    background: #111D2D;
-    border-right: 1px solid #26394B;
-}
-
-h1, h2, h3 {
-    color: #E8F0F5;
-}
-
-p {
-    color: #A9BBC9;
-}
-
-.metric-card {
-    background: linear-gradient(135deg, #172B3B, #1D3D43);
-    border: 1px solid #285B55;
-    padding: 22px;
-    border-radius: 15px;
-    min-height: 125px;
-}
-
-.metric-label {
-    color: #A9C4C4;
-    font-size: 14px;
-}
-
-.metric-value {
-    color: #55D6A5;
-    font-size: 29px;
-    font-weight: 700;
-    margin-top: 10px;
-}
-
-.section-label {
-    color: #55D6A5;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.hero {
-    background: linear-gradient(110deg, #142B3A, #173C3B);
-    border: 1px solid #285B55;
-    border-radius: 18px;
-    padding: 32px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: 38px;
-    color: #FFFFFF;
-    margin-bottom: 8px;
-}
-
-.hero p {
-    font-size: 16px;
-}
-
-div[data-testid="stMetric"] {
-    background: #172B3B;
-    border: 1px solid #285B55;
-    padding: 18px;
-    border-radius: 14px;
-}
-
-.stButton button, .stDownloadButton button {
-    background: #1F8067;
-    color: white;
-    border-radius: 9px;
-    border: none;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-# --------------------------------
+# -----------------------------
 # LOAD DATA
-# --------------------------------
+# -----------------------------
 
 @st.cache_data
 def load_data():
-    global_data = pd.read_csv("global_water_data.csv")
-    company_data = pd.read_csv("Company_WUE_Data.csv")
-    country_data = pd.read_csv("Country_Sample_Data.csv")
-    return global_data, company_data, country_data
+    return (
+        pd.read_csv("global_water_data.csv"),
+        pd.read_csv("Company_WUE_Data.csv"),
+        pd.read_csv("Country_Sample_Data.csv")
+    )
 
 try:
     global_df, company_df, country_df = load_data()
 except Exception as e:
-    st.error(f"Unable to load project datasets: {e}")
+    st.error(f"Dataset loading error: {e}")
     st.stop()
 
-# --------------------------------
-# SIDEBAR
-# --------------------------------
+# -----------------------------
+# DESIGN
+# -----------------------------
 
-st.sidebar.markdown("## 💧 AQUA INSIGHT")
-st.sidebar.caption("AI & Environmental Analytics")
+st.markdown("""
+<style>
+.stApp {
+    background: #0B1220;
+    color: #E8F0F5;
+}
+[data-testid="stSidebar"] {
+    background: #111D2D;
+}
+.hero {
+    background: linear-gradient(120deg,#142B3A,#17443E);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #285B55;
+    margin-bottom: 25px;
+}
+.hero h1 {
+    color: white;
+    font-size: 38px;
+}
+.hero p {
+    color: #B6CBCF;
+}
+.section {
+    color: #55D6A5;
+    font-size: 23px;
+    font-weight: 700;
+    margin-top: 25px;
+}
+div[data-testid="stMetric"] {
+    background: #172D3C;
+    border: 1px solid #285B55;
+    padding: 18px;
+    border-radius: 14px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# -----------------------------
+# SIDEBAR FILTERS
+# -----------------------------
+
+st.sidebar.markdown("# 💧 AQUA INSIGHT")
+st.sidebar.caption("Environmental Analytics Platform")
 st.sidebar.divider()
 
-page = st.sidebar.radio(
-    "NAVIGATION",
-    [
-        "Overview",
-        "Global Analysis",
-        "Company Efficiency",
-        "Data Explorer",
-        "About Project"
-    ]
+st.sidebar.markdown("### Dashboard Filters")
+
+years = sorted(global_df["Year"].unique().tolist())
+
+selected_years = st.sidebar.multiselect(
+    "Select Years",
+    years,
+    default=years
+)
+
+sources = sorted(global_df["Source"].dropna().unique().tolist())
+
+selected_sources = st.sidebar.multiselect(
+    "Select Sources",
+    sources,
+    default=sources
+)
+
+types = sorted(global_df["Data_Type"].dropna().unique().tolist())
+
+selected_types = st.sidebar.multiselect(
+    "Select Data Type",
+    types,
+    default=types
 )
 
 st.sidebar.divider()
-st.sidebar.caption("EXPLORATORY DATA ANALYSIS")
-st.sidebar.caption("Built with Python & Streamlit")
+st.sidebar.caption("AI WATER FOOTPRINT | EDA PROJECT")
 
-# --------------------------------
+# Apply filters
+filtered_global = global_df[
+    global_df["Year"].isin(selected_years) &
+    global_df["Source"].isin(selected_sources) &
+    global_df["Data_Type"].isin(selected_types)
+]
+
+# -----------------------------
 # HEADER
-# --------------------------------
+# -----------------------------
 
 st.markdown("""
 <div class="hero">
-    <div class="section-label">ENVIRONMENTAL INTELLIGENCE</div>
-    <h1>AI's Water Footprint</h1>
-    <p>Understanding global data centre water consumption,
-    cooling requirements and sustainability.</p>
+    <p>ENVIRONMENTAL INTELLIGENCE PLATFORM</p>
+    <h1>AI's Water Footprint 💧</h1>
+    <p>Exploring global data centre water consumption,
+    cooling systems and environmental sustainability.</p>
 </div>
 """, unsafe_allow_html=True)
 
-# --------------------------------
-# OVERVIEW
-# --------------------------------
+st.caption(
+    "Dashboard filters apply to global water analysis. "
+    "Company and country datasets are displayed separately."
+)
 
-if page == "Overview":
+# -----------------------------
+# DYNAMIC KPI CARDS
+# -----------------------------
 
-    st.markdown("### Research Overview")
-    st.caption("A snapshot of the figures entered in the research dataset.")
+st.markdown('<div class="section">01 | Research Overview</div>',
+            unsafe_allow_html=True)
 
-    c1, c2, c3 = st.columns(3)
+global_2025 = global_df[
+    (global_df["Year"] == 2025) &
+    (global_df["Indicator"] == "Total water consumption")
+]
 
-    c1.metric("2025 Global Estimate", "885 B L")
-    c2.metric("2025 Direct Cooling", "222 B L")
-    c3.metric("Global Records", len(global_df))
+cooling_2025 = global_df[
+    (global_df["Year"] == 2025) &
+    (global_df["Indicator"] == "Direct cooling consumption")
+]
 
-    st.caption(
-        "These are entered research figures, not independently "
-        "verified measurements. They represent different indicators."
-    )
+latest_wue = company_df.sort_values("Year").iloc[-1]
 
-    st.divider()
+k1, k2, k3, k4 = st.columns(4)
 
-    left, right = st.columns([1.5, 1])
+k1.metric(
+    "2025 Global Estimate",
+    f'{global_2025.iloc[0]["Water_Billion_Liters"]:,.0f} B L'
+    if not global_2025.empty else "N/A"
+)
 
-    with left:
-        st.markdown("### Global Water Consumption")
+k2.metric(
+    "2025 Direct Cooling",
+    f'{cooling_2025.iloc[0]["Water_Billion_Liters"]:,.0f} B L'
+    if not cooling_2025.empty else "N/A"
+)
 
-        fig = px.bar(
-            global_df,
-            x="Indicator",
-            y="Water_Billion_Liters",
-            color="Data_Type",
-            hover_data=["Year", "Source"],
-            template="plotly_dark",
-            color_discrete_sequence=["#55D6A5", "#5278D8"]
-        )
+k3.metric(
+    "Latest Entered WUE",
+    f'{latest_wue["WUE_L_per_kWh"]:.2f} L/kWh'
+)
 
-        fig.update_layout(
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            height=430,
-            xaxis_tickangle=-25
-        )
+k4.metric("Global Records", len(global_df))
 
-        st.plotly_chart(fig, use_container_width=True)
+st.info(
+    "These are entered research figures, not independently "
+    "verified measurements. Total water use and direct cooling "
+    "are different indicators."
+)
 
-    with right:
-        st.markdown("### Research Objectives")
+# -----------------------------
+# GLOBAL WATER ANALYSIS
+# -----------------------------
 
-        st.markdown("""
-        - Explore global data centre water estimates.
-        - Understand direct cooling consumption.
-        - Examine company water efficiency.
-        - Identify environmental challenges.
-        """)
+st.markdown('<div class="section">02 | Global Water Analysis</div>',
+            unsafe_allow_html=True)
 
-        st.markdown("### Key Consideration")
+left, right = st.columns([1.5, 1])
 
-        st.info(
-            "Data centre water consumption is not equivalent "
-            "to AI-only water consumption."
-        )
-
-# --------------------------------
-# GLOBAL ANALYSIS
-# --------------------------------
-
-elif page == "Global Analysis":
-
-    st.markdown("### Global Water Analysis")
-    st.caption("Explore estimates and future scenarios by source and year.")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        source_options = ["All"] + sorted(
-            global_df["Source"].dropna().unique().tolist()
-        )
-
-        selected_source = st.selectbox(
-            "Research Source",
-            source_options
-        )
-
-    with col2:
-        type_options = ["All"] + sorted(
-            global_df["Data_Type"].dropna().unique().tolist()
-        )
-
-        selected_type = st.selectbox(
-            "Data Classification",
-            type_options
-        )
-
-    filtered = global_df.copy()
-
-    if selected_source != "All":
-        filtered = filtered[
-            filtered["Source"] == selected_source
-        ]
-
-    if selected_type != "All":
-        filtered = filtered[
-            filtered["Data_Type"] == selected_type
-        ]
-
-    fig = px.bar(
-        filtered,
+with left:
+    fig1 = px.bar(
+        filtered_global,
         x="Indicator",
         y="Water_Billion_Liters",
         color="Data_Type",
         hover_data=["Year", "Source"],
         template="plotly_dark",
         title="Water Consumption by Indicator",
-        color_discrete_sequence=["#55D6A5", "#5278D8"]
+        color_discrete_sequence=["#55D6A5", "#647FEB"]
     )
 
-    fig.update_layout(
+    fig1.update_layout(
+        height=450,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        height=500,
         xaxis_tickangle=-25
     )
 
-    st.plotly_chart(fig, use_container_width=True)
-    st.markdown("### Filtered Research Records")
-    st.dataframe(filtered, use_container_width=True)
+    st.plotly_chart(fig1, use_container_width=True)
 
-# --------------------------------
+with right:
+    source_summary = (
+        filtered_global.groupby("Source")["Water_Billion_Liters"]
+        .sum()
+        .reset_index()
+    )
+
+    fig2 = px.pie(
+        source_summary,
+        names="Source",
+        values="Water_Billion_Liters",
+        hole=0.55,
+        title="Entered Values by Source",
+        template="plotly_dark"
+    )
+
+    fig2.update_layout(
+        height=450,
+        paper_bgcolor="rgba(0,0,0,0)"
+    )
+
+    st.plotly_chart(fig2, use_container_width=True)
+
+st.markdown("#### Global Research Records")
+st.dataframe(filtered_global, use_container_width=True, hide_index=True)
+
+st.download_button(
+    "⬇ Download Global Data",
+    filtered_global.to_csv(index=False),
+    "global_water_data.csv",
+    "text/csv"
+)
+
+# -----------------------------
 # COMPANY EFFICIENCY
-# --------------------------------
+# -----------------------------
 
-elif page == "Company Efficiency":
+st.markdown('<div class="section">03 | Company Water Efficiency</div>',
+            unsafe_allow_html=True)
 
-    st.markdown("### Company Water Efficiency")
-    st.caption("Explore the entered Water Usage Effectiveness values.")
+fig3 = px.line(
+    company_df,
+    x="Year",
+    y="WUE_L_per_kWh",
+    markers=True,
+    text="WUE_L_per_kWh",
+    title="Amazon Water Usage Effectiveness Trend",
+    template="plotly_dark",
+    color_discrete_sequence=["#55D6A5"]
+)
 
-    fig = px.line(
-        company_df,
-        x="Year",
-        y="WUE_L_per_kWh",
-        markers=True,
-        text="WUE_L_per_kWh",
-        template="plotly_dark",
-        title="Amazon WUE Trend",
-        color_discrete_sequence=["#55D6A5"]
-    )
+fig3.update_layout(
+    height=430,
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    yaxis_title="WUE (Litres per kWh)"
+)
 
-    fig.update_traces(
-        line=dict(width=3),
-        marker=dict(size=10),
-        textposition="top center"
-    )
+st.plotly_chart(fig3, use_container_width=True)
 
-    fig.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        height=480,
-        yaxis_title="WUE (Litres per kWh)"
-    )
+st.markdown("#### Company Research Records")
+st.dataframe(company_df, use_container_width=True, hide_index=True)
 
-    st.plotly_chart(fig, use_container_width=True)
+st.download_button(
+    "⬇ Download Company Data",
+    company_df.to_csv(index=False),
+    "company_wue_data.csv",
+    "text/csv"
+)
 
-    st.markdown("### Company Research Records")
-    st.dataframe(company_df, use_container_width=True)
+st.caption(
+    "Company figures must be verified against original "
+    "sustainability reports and reporting methodology."
+)
 
-    st.warning(
-        "Verify the entered company figures against original "
-        "sustainability reports and their WUE methodology."
-    )
+# -----------------------------
+# COUNTRY SAMPLE DATA
+# -----------------------------
 
-# --------------------------------
-# DATA EXPLORER
-# --------------------------------
+st.markdown('<div class="section">04 | Country Sample Analysis</div>',
+            unsafe_allow_html=True)
 
-elif page == "Data Explorer":
+st.warning(
+    "The country dataset is illustrative sample data, "
+    "not verified country-level measurements."
+)
 
-    st.markdown("### Research Data Explorer")
-    st.caption("Explore and download the available datasets.")
+st.dataframe(country_df, use_container_width=True, hide_index=True)
 
-    dataset_name = st.selectbox(
-        "Select Dataset",
-        [
-            "Global Water Data",
-            "Company WUE Data",
-            "Country Sample Data"
-        ]
-    )
+# -----------------------------
+# AUTOMATED OBSERVATIONS
+# -----------------------------
 
-    datasets = {
-        "Global Water Data": global_df,
-        "Company WUE Data": company_df,
-        "Country Sample Data": country_df
-    }
+st.markdown('<div class="section">05 | Key Observations</div>',
+            unsafe_allow_html=True)
 
-    selected_df = datasets[dataset_name]
-
-    search = st.text_input("Search records")
-
-    if search:
-        mask = selected_df.astype(str).apply(
-            lambda column: column.str.contains(
-                search, case=False, na=False
-            )
-        ).any(axis=1)
-
-        selected_df = selected_df[mask]
-
-    st.dataframe(
-        selected_df,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.download_button(
-        "⬇ Download CSV",
-        data=selected_df.to_csv(index=False),
-        file_name="filtered_research_data.csv",
-        mime="text/csv"
-    )
-
-# --------------------------------
-# ABOUT PROJECT
-# --------------------------------
-
-elif page == "About Project":
-
-    st.markdown("### About This Research")
-
-    st.write("""
-    This Exploratory Data Analysis project examines the
-    relationship between expanding data centre infrastructure,
-    water consumption and water efficiency.
-    """)
-
-    st.markdown("### Technologies")
+if not filtered_global.empty:
+    highest = filtered_global.loc[
+        filtered_global["Water_Billion_Liters"].idxmax()
+    ]
 
     st.write(
-        "Python • Pandas • NumPy • Plotly • Streamlit"
+        f"**Highest entered figure:** "
+        f"{highest['Water_Billion_Liters']} billion litres, "
+        f"for {highest['Indicator']} ({highest['Year']})."
     )
 
-    st.markdown("### Research Limitations")
+    st.write(
+        f"**Sources represented:** "
+        f"{filtered_global['Source'].nunique()}."
+    )
 
-    st.warning("""
-    - The global dataset contains a small number of records.
-    - Estimates and forecasts are not measured future outcomes.
-    - The country dataset contains illustrative sample values.
-    - Company WUE values require original-source verification.
-    - Data centre water consumption is not AI-only consumption.
-    """)
+    st.write(
+        f"**Records displayed:** {len(filtered_global)}."
+    )
+else:
+    st.warning("No records match the selected filters.")
 
-    st.markdown("### Sustainability Recommendations")
+# -----------------------------
+# PROJECT LIMITATIONS
+# -----------------------------
 
-    st.markdown("""
-    1. Improve cooling system efficiency.
-    2. Explore water-efficient cooling technologies.
-    3. Monitor water consumption regularly.
-    4. Improve environmental reporting.
-    5. Consider local water availability.
-    """)
+st.markdown('<div class="section">06 | Research Limitations</div>',
+            unsafe_allow_html=True)
 
+st.warning("""
+- Global research dataset contains only six records.
+- Estimates and forecasts are different data types.
+- Different water-use indicators are not directly interchangeable.
+- Country values are illustrative sample data.
+- Company WUE values require original-source verification.
+- Data centre water consumption is not equivalent to AI-only consumption.
+""")
+
+st.markdown("---")
+st.caption(
+    "AQUA INSIGHT | Exploratory Data Analysis Project | "
+    "Built with Python, Pandas, Plotly and Streamlit"
+)
