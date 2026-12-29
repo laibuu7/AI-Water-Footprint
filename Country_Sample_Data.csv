@@ -1,0 +1,11 @@
+Country,Year,Data_Centers,Water_Consumption_Million_Liters,AI_Usage_Index
+USA,2020,500,1200,90
+China,2020,400,950,85
+India,2020,150,400,75
+Germany,2020,100,250,70
+UK,2020,120,300,72
+France,2020,90,220,68
+Japan,2020,130,310,80
+Canada,2020,80,180,65
+Brazil,2020,60,140,55
+Pakistan,2020,25,60,40

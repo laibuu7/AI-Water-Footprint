@@ -1,0 +1,7 @@
+Year,Source,Indicator,Water_Billion_Liters,Data_Type
+2023,IEA,Total water consumption,560,Estimate
+2025,IEA,Total water consumption,885,Estimate
+2025,Rystad Energy,Direct cooling consumption,222,Estimate
+2030,IEA,Total water consumption - base case,1200,Forecast
+2030,Rystad Energy,Direct cooling - aggressive savings,388,Forecast
+2030,Rystad Energy,Direct cooling - central case,644,Forecast
