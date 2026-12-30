@@ -119,6 +119,7 @@ page = st.sidebar.radio(
         "Global Analysis",
         "Company Efficiency",
         "Data Explorer",
+        "Data Quality & Statistics",
         "About Project"
     ],
     label_visibility="collapsed"
