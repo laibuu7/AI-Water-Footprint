@@ -299,18 +299,18 @@ if page == "Overview":
             title="Global Water Consumption by Indicator",
             template="plotly_dark",
             color_discrete_sequence=["#38D9C0", "#087E8B"]
-        )
+           )
 
-       fig.update_layout(
-    height=450,
-    xaxis_tickangle=-25,
-    paper_bgcolor="#071B2C",
-    plot_bgcolor="#0B2638",
-    font_color="#D5EAEF",
-    title_font_color="#38D9C0",
-    xaxis=dict(gridcolor="#245064"),
-    yaxis=dict(gridcolor="#245064")
-)
+           fig.update_layout(
+           height=450,
+           xaxis_tickangle=-25,
+           paper_bgcolor="#071B2C",
+           plot_bgcolor="#0B2638",
+          font_color="#D5EAEF",
+          title_font_color="#38D9C0",
+          xaxis=dict(gridcolor="#245064"),
+          yaxis=dict(gridcolor="#245064")
+         )
 
         st.plotly_chart(fig, use_container_width=True)
 
