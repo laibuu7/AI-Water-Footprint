@@ -149,7 +149,34 @@ for col in ["Year", "WUE_L_per_kWh"]:
 # ==================================================
 
 st.sidebar.title("💧 AQUA INSIGHT")
-st.sidebar.caption("Environmental Analytics Platform")
+
+st.sidebar.markdown("""
+<div style="
+    background: linear-gradient(135deg, #12364A, #087E8B);
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border-left: 3px solid #38D9C0;
+">
+    <p style="
+        color: #38D9C0;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    ">WHY THIS PROJECT?</p>
+
+    <p style="
+        color: #EAFBFA;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 0;
+    ">
+        💧 Behind every AI conversation is a hidden water footprint.
+        Discover the water cost of our digital world — because every drop matters.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 st.sidebar.divider()
 
