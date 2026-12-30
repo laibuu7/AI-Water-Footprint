@@ -445,7 +445,82 @@ elif page == "Data Explorer":
 
 # ==================================================
 # 11. ABOUT PROJECT PAGE
-# ==================================================
+# ==================================================    
+elif page == "Data Quality & Statistics":
+
+    st.header("Data Quality & Statistical Analysis")
+
+    st.write("Explore the quality and structure of your datasets.")
+
+    datasets = {
+        "Global Water Data": global_df,
+        "Company WUE Data": company_df,
+        "Country Sample Data": country_df
+    }
+
+    choice = st.selectbox(
+        "Select Dataset",
+        list(datasets.keys())
+    )
+
+    analysis_df = datasets[choice]
+
+    st.subheader("Dataset Overview")
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric("Total Records", len(analysis_df))
+    c2.metric("Total Columns", len(analysis_df.columns))
+    c3.metric("Missing Values", int(analysis_df.isna().sum().sum()))
+    c4.metric("Duplicate Rows", int(analysis_df.duplicated().sum()))
+
+    st.divider()
+
+    st.subheader("Missing Value Analysis")
+
+    missing_df = pd.DataFrame({
+        "Column": analysis_df.columns,
+        "Missing Values": analysis_df.isna().sum().values,
+        "Missing Percentage": (
+            analysis_df.isna().mean().values * 100
+        ).round(2)
+    })
+
+    st.dataframe(missing_df, use_container_width=True)
+
+    st.subheader("Data Types")
+
+    dtype_df = pd.DataFrame({
+        "Column": analysis_df.columns,
+        "Data Type": analysis_df.dtypes.astype(str).values
+    })
+
+    st.dataframe(dtype_df, use_container_width=True)
+
+    st.subheader("Descriptive Statistics")
+
+    numeric_df = analysis_df.select_dtypes(include="number")
+
+    if not numeric_df.empty:
+        st.dataframe(
+            numeric_df.describe().round(2),
+            use_container_width=True
+        )
+    else:
+        st.info("No numeric columns available.")
+
+    st.subheader("Duplicate Records")
+
+    duplicate_rows = analysis_df.duplicated().sum()
+
+    if duplicate_rows > 0:
+        st.warning(f"{duplicate_rows} duplicate rows found.")
+        st.dataframe(
+            analysis_df[analysis_df.duplicated(keep=False)],
+            use_container_width=True
+        )
+    else:
+        st.success("No duplicate rows found.")
 
 elif page == "About Project":
 
