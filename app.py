@@ -300,8 +300,8 @@ if page == "Overview":
             template="plotly_dark",
             color_discrete_sequence=["#38D9C0", "#087E8B"]
            )
-
-           fig.update_layout(
+        
+        fig.update_layout(
            height=450,
            xaxis_tickangle=-25,
            paper_bgcolor="#071B2C",
