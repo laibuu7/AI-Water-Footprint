@@ -497,18 +497,38 @@ elif page == "Data Quality & Statistics":
 
     st.dataframe(dtype_df, use_container_width=True)
 
-    st.subheader("Descriptive Statistics")
+ st.subheader("Advanced Statistical Analysis")
 
-    numeric_df = analysis_df.select_dtypes(include="number")
+numeric_columns = [
+    col for col in analysis_df.select_dtypes(include="number").columns
+    if col.lower() != "year"
+]
 
-    if not numeric_df.empty:
-        st.dataframe(
-            numeric_df.describe().round(2),
-            use_container_width=True
-        )
-    else:
-        st.info("No numeric columns available.")
+if numeric_columns:
 
+    selected_column = st.selectbox(
+        "Select Variable for Statistical Analysis",
+        numeric_columns
+    )
+
+    data = analysis_df[selected_column].dropna()
+
+    st.write(f"Statistical Summary: {selected_column}")
+
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric("Mean", round(data.mean(), 2))
+    c2.metric("Median", round(data.median(), 2))
+    c3.metric("Standard Deviation", round(data.std(), 2))
+
+    c4, c5, c6 = st.columns(3)
+
+    c4.metric("Minimum", round(data.min(), 2))
+    c5.metric("Maximum", round(data.max(), 2))
+    c6.metric("Variance", round(data.var(), 2))
+
+else:
+    st.info("No suitable numeric measurement columns available.")
     st.subheader("Duplicate Records")
 
     duplicate_rows = analysis_df.duplicated().sum()
