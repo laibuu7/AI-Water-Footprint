@@ -21,33 +21,84 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+
+/* Main Background */
 .stApp {
-    background-color: #0B1220;
-    color: #E8F0F5;
+    background: linear-gradient(135deg, #071B2C, #0B2638);
+    color: #EAFBFA;
 }
+
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #111D2D;
+    background-color: #102B3C;
+    border-right: 1px solid #087E8B;
 }
+
+/* Main Content */
 .block-container {
     padding-top: 2rem;
     max-width: 1500px;
 }
+
+/* Headings */
 h1, h2, h3 {
-    color: #E8F0F5 !important;
+    color: #38D9C0 !important;
 }
+
+/* Paragraphs */
+p, label {
+    color: #D5EAEF;
+}
+
+/* Metric Cards */
 div[data-testid="stMetric"] {
-    background: #172D3C;
-    border: 1px solid #32675B;
-    padding: 18px;
-    border-radius: 12px;
+    background: linear-gradient(145deg, #12364A, #0E293A);
+    border: 1px solid #087E8B;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
+
+/* Metric Values */
 div[data-testid="stMetricValue"] {
-    color: #55D6A5;
+    color: #38D9C0;
 }
+
+/* Buttons */
+.stButton > button {
+    background-color: #087E8B;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #38D9C0;
+    color: #071B2C;
+}
+
+/* Data Tables */
+[data-testid="stDataFrame"] {
+    border: 1px solid #087E8B;
+    border-radius: 10px;
+}
+
+/* Input Fields */
+.stSelectbox, .stMultiSelect {
+    border-radius: 8px;
+}
+
+/* Dividers */
+hr {
+    border-color: #087E8B;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# ==================================================
+# ======================
+============================
 # 3. LOAD DATASETS
 # ==================================================
 
