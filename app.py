@@ -529,6 +529,24 @@ elif page == "Data Quality & Statistics":
     else:
         st.info("No suitable numeric measurement columns available.")
 
+        st.subheader("Statistical Distribution")
+
+    fig = px.histogram(
+        data,
+        x=selected_column,
+        title=f"Distribution of {selected_column}",
+        nbins=5,
+        template="plotly_dark"
+    )
+
+    fig.update_layout(
+        xaxis_title=selected_column,
+        yaxis_title="Frequency",
+        title_x=0.5
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
     st.subheader("Duplicate Records")
 
     duplicate_rows = analysis_df.duplicated().sum()
